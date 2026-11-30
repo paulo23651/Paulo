@@ -1,0 +1,31 @@
+TURBO JUNGLE — ARQUIVOS PRONTOS PARA GITHUB E RENDER
+
+ENVIO AO GITHUB
+Envie para a raiz do repositório EXATAMENTE estes cinco arquivos:
+- index.html
+- styles.css
+- script.js
+- server.js
+- package.json
+
+Não envie arquivos .txt e não renomeie os arquivos.
+
+RENDER
+- New Web Service
+- Runtime/Language: Node
+- Build Command: npm install
+- Start Command: npm start
+- Root Directory: deixar vazio
+- Environment Variables: nenhuma necessária para esta versão
+- O servidor usa process.env.PORT automaticamente.
+
+IMPORTANTE
+O HTML carrega styles.css e script.js, com os mesmos nomes.
+O HTML carrega /socket.io/socket.io.js servido pelo próprio servidor.
+O script.js conecta automaticamente a window.location.origin.
+Por isso, publique o site e o servidor juntos neste Web Service Node.js.
+
+TESTE
+Depois do deploy, abra a URL do Render. A rota /health deve mostrar um JSON com ok:true.
+Abra a URL do jogo em dois navegadores/dispositivos, use o mesmo código de sala e entre.
+Esta é uma primeira versão multiplayer funcional de salas e sincronização básica; não é ainda um jogo 3D comercial completo.

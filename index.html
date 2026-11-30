@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07110f">
+  <title>Turbo Jungle — Corrida Multiplayer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Turbo Jungle início">
+        <span class="brand-mark">T</span>
+        <span><b>TURBO JUNGLE</b><small>CORRIDA MULTIPLAYER</small></span>
+      </a>
+      <div class="status"><i id="connectionDot"></i><span id="connectionText">Conectando...</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">🏁 ATÉ 15 PILOTOS NA MESMA SALA</div>
+        <h1>Entre na pista.<br><em>Domine a corrida.</em></h1>
+        <p>Chame seus amigos, escolha seu carro e dispute uma corrida em tempo real.</p>
+      </section>
+
+      <section class="lobby panel">
+        <div class="lobby-head">
+          <div><span class="eyebrow">SALA DE CORRIDA</span><h2>Preparar largada</h2></div>
+          <div class="counter"><b id="playerCount">0</b><span>/ 15 pilotos</span></div>
+        </div>
+
+        <div class="form-grid">
+          <label>Seu nome<input id="playerName" maxlength="16" placeholder="Ex.: Piloto 01" value="Piloto"></label>
+          <label>Cor do carro
+            <select id="carColor">
+              <option value="#27a8ff">Azul elétrico</option>
+              <option value="#ff4057">Vermelho</option>
+              <option value="#ffd23f">Amarelo</option>
+              <option value="#35d07f">Verde</option>
+              <option value="#b47aff">Roxo</option>
+              <option value="#ff8a35">Laranja</option>
+              <option value="#f5f5f5">Branco</option>
+            </select>
+          </label>
+          <label class="room-field">Código da sala<input id="roomCode" maxlength="12" placeholder="Ex.: TURBO15" value="TURBO15"></label>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="joinBtn">ENTRAR NA SALA <span>→</span></button>
+          <button class="btn secondary" id="leaveBtn" disabled>Sair da sala</button>
+        </div>
+
+        <div class="room-info"><span>🔒 Compartilhe o código com seus amigos</span><span>🌐 Multiplayer online</span></div>
+        <div class="players">
+          <div class="players-title">PILOTOS NA SALA <span id="roomLabel">—</span></div>
+          <div id="playerList" class="player-list"><div class="empty">Entre na sala para ver os pilotos.</div></div>
+        </div>
+      </section>
+
+      <section class="game panel">
+        <div class="game-head">
+          <div><span class="eyebrow">PISTA AO VIVO</span><h2>Jungle Rush</h2></div>
+          <div class="race-state" id="raceState">AGUARDANDO PILOTOS</div>
+        </div>
+        <div class="track-wrap">
+          <canvas id="gameCanvas" width="900" height="520"></canvas>
+          <div class="canvas-hint" id="canvasHint">Entre na sala para aparecer na pista</div>
+        </div>
+        <div class="game-controls">
+          <div><b>CONTROLES</b><span>W / ↑ acelerar · S / ↓ frear · A / ← e D / → virar</span></div>
+          <button id="startBtn" class="btn start" disabled>INICIAR CORRIDA</button>
+        </div>
+      </section>
+
+      <p class="notice">Protótipo multiplayer: os movimentos são enviados ao servidor em tempo real. Para jogar pela internet, mantenha este site e o servidor publicados no mesmo endereço.</p>
+    </main>
+    <footer>TURBO JUNGLE <span>•</span> FEITO PARA CORRIDAS ENTRE AMIGOS</footer>
+  </div>
+
+  <!-- O servidor Node.js fornece o cliente Socket.IO nesta rota. -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
